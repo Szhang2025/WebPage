@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-friendly">
+  <title>GitHub Pages Made Simple + 50-Question Quiz</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0d1117 0%, #161b22 100%);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #e6edf3;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: rgba(13, 17, 23, 0.8);
+      backdrop-filter: blur(4px);
+      border-radius: 2.5rem;
+      padding: 2rem 2rem 1.8rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid rgba(56, 139, 253, 0.4);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, #79c0ff 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .github-icon {
+      width: 48px;
+      height: 48px;
+      background: #ffffff10;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .sub {
+      color: #8b949e;
+      font-size: 1.2rem;
+      margin-bottom: 1.4rem;
+      border-left: 3px solid #2f81f7;
+      padding-left: 1rem;
+    }
+
+    .steps-simple {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 1.8rem 0 0.5rem;
+    }
+    .step-card {
+      background: #0d1117e6;
+      border: 1px solid #30363d;
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.2rem;
+      flex: 1 1 280px;
+      transition: all 0.2s ease;
+    }
+    .step-card:hover {
+      border-color: #2f81f7;
+      transform: translateY(-3px);
+      background: #0a0e13;
+    }
+    .step-number {
+      display: inline-block;
+      background: #2f81f7;
+      color: white;
+      font-weight: bold;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      margin-bottom: 0.7rem;
+    }
+    .step-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: #79c0ff;
+    }
+    .step-card p {
+      font-size: 0.9rem;
+      color: #c9d1d9;
+      line-height: 1.5;
+    }
+    .step-card .action {
+      font-family: monospace;
+      background: #161b22;
+      padding: 0.2rem 0.5rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: #7ee787;
+    }
+    .github-link {
+      color: #79c0ff;
+      text-decoration: underline;
+      font-weight: 600;
+      transition: color 0.2s;
+      word-break: break-all;
+    }
+    .github-link:hover {
+      color: #a5d6ff;
+      text-decoration: none;
+    }
+    .btn-like-link {
+      display: inline-block;
+      background: #23863630;
+      border: 1px solid #2ea043;
+      border-radius: 24px;
+      padding: 0.2rem 0.8rem;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      font-family: monospace;
+      transition: 0.2s;
+      text-decoration: none;
+      color: #7ee787;
+    }
+    .btn-like-link:hover {
+      background: #2ea04360;
+      transform: scale(1.02);
+    }
+    .prompt-box {
+      background: #0a0c10;
+      border-left: 4px solid #2f81f7;
+      padding: 0.8rem;
+      border-radius: 0.8rem;
+      margin: 0.8rem 0 0.5rem;
+      font-family: monospace;
+      font-size: 0.8rem;
+    }
+    .prompt-label {
+      color: #79c0ff;
+      font-weight: bold;
+      margin-bottom: 0.3rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .prompt-text {
+      color: #e6edf3;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .download-icon {
+      display: inline-block;
+      background: #2f81f7;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      margin-left: 0.3rem;
+    }
+
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .quiz-panel {
+      flex: 2;
+      min-width: 280px;
+    }
+
+    .info-panel {
+      flex: 1.2;
+      min-width: 260px;
+    }
+
+    .quiz-card {
+      background: #161b22;
+      border-radius: 2rem;
+      border: 1px solid #30363d;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+    }
+
+    .quiz-header {
+      background: #0d1117;
+      padding: 1.2rem 1.8rem;
+      border-bottom: 1px solid #21262d;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .quiz-header h2 {
+      font-weight: 600;
+      font-size: 1.6rem;
+      letter-spacing: -0.2px;
+    }
+
+    .score-badge {
+      background: #23863630;
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #3fb950;
+      border: 1px solid #2ea04350;
+    }
+
+    .question-area {
+      padding: 2rem 1.8rem;
+    }
+
+    .question-text {
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 1.8rem;
+      background: #0d1117;
+      padding: 1rem 1.2rem;
+      border-radius: 1.2rem;
+      border-left: 5px solid #2f81f7;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .option-btn {
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 1rem;
+      padding: 0.9rem 1.2rem;
+      font-size: 1rem;
+      text-align: left;
+      color: #f0f6fc;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #2f81f7;
+      border-color: #79c0ff;
+      transform: scale(0.99);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.7;
+    }
+
+    .correct-highlight {
+      background: #1f6e4330;
+      border-color: #2ea043;
+      box-shadow: 0 0 0 1px #2ea043;
+    }
+
+    .wrong-highlight {
+      background: #da363350;
+      border-color: #f85149;
+    }
+
+    .feedback {
+      margin: 1rem 0 1.2rem;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      background: #0d1117;
+      font-size: 0.95rem;
+      border-left: 4px solid;
+    }
+
+    .next-btn {
+      background: #238636;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 2rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .next-btn:hover:not(:disabled) {
+      background: #2ea043;
+      transform: translateY(-1px);
+    }
+
+    .next-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .reset-btn {
+      background: #1f6feb20;
+      border: 1px solid #388bfd;
+      color: #79c0ff;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 1rem;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .progress {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      text-align: center;
+      color: #8b949e;
+    }
+
+    .info-card {
+      background: #161b22;
+      border-radius: 1.8rem;
+      border: 1px solid #30363d;
+      padding: 1.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .info-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px dashed #30363d;
+      display: inline-block;
+    }
+
+    .simple-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+    .simple-list li {
+      margin-bottom: 1rem;
+      padding-left: 1.4rem;
+      position: relative;
+    }
+    .simple-list li::before {
+      content: "✔️";
+      position: absolute;
+      left: -6px;
+      color: #3fb950;
+    }
+    .code-snip {
+      background: #0d1117;
+      border-radius: 1rem;
+      padding: 0.8rem;
+      font-family: 'Monaco', monospace;
+      font-size: 0.75rem;
+      margin: 0.8rem 0;
+      overflow-x: auto;
+    }
+    hr {
+      border-color: #30363d;
+      margin: 1rem 0;
+    }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #6e7681;
+    }
+    @media (max-width: 780px) {
+      body { padding: 1rem; }
+      .question-text { font-size: 1.2rem; }
+      h1 { font-size: 1.8rem; }
+      .step-card { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>
+      <span class="github-icon">🐙</span> 
+      GitHub Pages · Simple 6-Step Guide
+    </h1>
+    <div class="sub">Make a free website in 6 easy steps — use AI to create and download your page, then upload to GitHub!</div>
+    
+    <div class="steps-simple">
+      <div class="step-card">
+        <span class="step-number">STEP 1</span>
+        <h3>📝 Create a free GitHub account</h3>
+        <p>Go to <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="github-link">https://github.com/</a> and click "Sign up". Enter your email, choose a username, and create a password. Verify your email.</p>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="action btn-like-link" style="text-decoration:none;">🔗 Open GitHub →</a>
+      </div>
+      
+      <div class="step-card">
+        <span class="step-number">STEP 2</span>
+        <h3>📂 Create a new repository</h3>
+        <p>After logging in, click the green "New" button. Give your repository a simple name like <strong>"AI"</strong>, <strong>"Chinese"</strong>, or <strong>"Math"</strong>. Make it <strong>public</strong>.</p>
+        <span class="action">Example names: AI, Chinese, Math</span>
+      </div>
+      
+      <div class="step-card">
+        <span class="step-number">STEP 3</span>
+        <h3>🤖 Use AI to create & download HTML <span class="download-icon">⬇️ DOWNLOAD</span></h3>
+        <p>Go to <a href="https://deepseek.com/" target="_blank" rel="noopener noreferrer" class="github-link">DeepSeek.com</a>. Use this prompt:</p>
+        <div class="prompt-box">
+          <div class="prompt-label">📋 COPY & PASTE THIS PROMPT:</div>
+          <div class="prompt-text">"Create a complete, modern HTML webpage about learning Chinese language. Include a header, introduction, three key benefits, a call-to-action button, and a footer. Make it professional with CSS styling. Provide only the full HTML code."</div>
+        </div>
+        <p>After DeepSeek shows the code, click the <strong>download button</strong> (⬇️) to save the file directly. Save it as <strong>index.html</strong> in your <strong>Downloads</strong> folder.</p>
+        <a href="https://deepseek.com/" target="_blank" rel="noopener noreferrer" class="action btn-like-link" style="text-decoration:none; margin-top:6px;">🤖 Open DeepSeek AI →</a>
+      </div>
+      
+      <div class="step-card">
+        <span class="step-number">STEP 4</span>
+        <h3>📤 Upload index.html to GitHub</h3>
+        <p>Go back to your repository. Click <strong>"Add file"</strong> → <strong>"Upload files"</strong>. Drag and drop <strong>index.html</strong> from your Downloads folder. Click <strong>"Commit changes"</strong>.</p>
+        <span class="action">Upload the file you just downloaded</span>
+      </div>
+      
+      <div class="step-card">
+        <span class="step-number">STEP 5</span>
+        <h3>⚙️ Enable GitHub Pages</h3>
+        <p>Click <strong>"Settings"</strong> → <strong>"Pages"</strong> (left sidebar). Under "Branch", select <strong>main</strong>, leave folder as <strong>/ (root)</strong>, click <strong>Save</strong>.</p>
+        <span class="action">Settings → Pages → main branch → root → Save</span>
+      </div>
+      
+      <div class="step-card">
+        <span class="step-number">STEP 6</span>
+        <h3>🌍 View your live website</h3>
+        <p>After saving, GitHub shows your site URL. <strong>Wait about 15 seconds</strong>. Then click the <strong>reload icon (⟳)</strong> in your browser to see your live webpage.</p>
+        <span class="action">⏱️ Wait 15 seconds → 🔄 Click reload</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard">
+    <div class="quiz-panel">
+      <div class="quiz-card">
+        <div class="quiz-header">
+          <h2>📚 50‑Question Challenge</h2>
+          <div class="score-badge" id="scoreDisplay">Score: 0 / 50</div>
+        </div>
+        <div class="question-area" id="questionArea">
+          <div class="question-text" id="questionText">Loading questions...</div>
+          <div class="options-list" id="optionsContainer"></div>
+          <div id="feedbackMsg" class="feedback" style="display: none;"></div>
+          <button id="nextButton" class="next-btn">Next question →</button>
+          <button id="resetQuizBtn" class="reset-btn">⟳ Restart quiz</button>
+          <div class="progress" id="progressText">Question 0 of 50</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <div class="info-card">
+        <h3>💡 Quick Recap</h3>
+        <ul class="simple-list">
+          <li><strong>Step 1:</strong> <a href="https://github.com/" target="_blank" style="color:#79c0ff;">Sign up at github.com</a></li>
+          <li><strong>Step 2:</strong> Create repo: AI / Chinese / Math</li>
+          <li><strong>Step 3:</strong> Use <a href="https://deepseek.com/" target="_blank" style="color:#79c0ff;">DeepSeek</a> → click download button → save as index.html</li>
+          <li><strong>Step 4:</strong> Upload index.html to your repo</li>
+          <li><strong>Step 5:</strong> Settings → Pages → main branch → Save</li>
+          <li><strong>Step 6:</strong> Wait 15 seconds → click reload</li>
+        </ul>
+        <div class="code-snip">
+          📌 Your site URL format:<br>
+          https://yourusername.github.io/AI/<br>
+          https://yourusername.github.io/Chinese/<br>
+          https://yourusername.github.io/Math/
+        </div>
+      </div>
+      <div class="info-card">
+        <h3>🧠 Quiz Mode</h3>
+        <p>Test your knowledge about Git, GitHub Pages, and web development. 50 questions with shuffled answer options each time. Press "Restart quiz" anytime!</p>
+      </div>
+    </div>
+  </div>
+  <footer>⚡ 6 simple steps: GitHub account → Create repo → AI downloads index.html → Upload → Enable Pages → Wait 15s & reload • 50 quiz questions with randomized answers</footer>
+</div>
+
+<script>
+  const questionsData = [
+    { text: "What is the default branch name for a new GitHub repository since 2020?", options: ["master", "main", "primary", "root"], correct: "main" },
+    { text: "Which file is commonly used as the entry point for a GitHub Pages site?", options: ["home.html", "index.html", "default.htm", "start.html"], correct: "index.html" },
+    { text: "What does 'git commit -m' do?", options: ["Stages changes", "Records changes with a message", "Pushes to remote", "Creates a new branch"], correct: "Records changes with a message" },
+    { text: "GitHub Pages serves content from which protocol by default?", options: ["HTTP only", "HTTPS", "FTP", "SSH"], correct: "HTTPS" },
+    { text: "Which setting enables GitHub Pages in a repository?", options: ["Actions", "Pages section under Settings", "Code tab", "Security"], correct: "Pages section under Settings" },
+    { text: "What is the maximum size limit for a GitHub Pages site (recommended)?", options: ["1GB", "10GB", "No limit but soft 1GB", "5GB"], correct: "No limit but soft 1GB" },
+    { text: "Which command uploads local commits to a remote repository?", options: ["git pull", "git push", "git fetch", "git clone"], correct: "git push" },
+    { text: "What is a 'fork' on GitHub?", options: ["A copy of a repository under your account", "A deleted branch", "A merge conflict", "A private repo"], correct: "A copy of a repository under your account" },
+    { text: "GitHub Pages supports custom domains. Where do you configure it?", options: ["Repository Settings → Pages", "Domain settings in profile", "Code tab", "Billing"], correct: "Repository Settings → Pages" },
+    { text: "What is the primary technology for styling webpages?", options: ["JavaScript", "HTML", "CSS", "React"], correct: "CSS" },
+    { text: "Which YAML file can configure Jekyll for GitHub Pages?", options: ["_config.yml", "config.json", "settings.yml", "pages.yml"], correct: "_config.yml" },
+    { text: "What does 'git status' show?", options: ["Remote branches", "Current state of working directory", "Commit history", "Staged changes only"], correct: "Current state of working directory" },
+    { text: "What is the purpose of a .gitignore file?", options: ["Ignore files from Git tracking", "Delete unused files", "Hide repository", "Speed up push"], correct: "Ignore files from Git tracking" },
+    { text: "Which HTML tag is used to link a CSS file?", options: ["<style>", "<link>", "<css>", "<script>"], correct: "<link>" },
+    { text: "What does the 'gh-pages' branch typically represent?", options: ["Project Pages site branch", "Main development", "Backup", "Feature branch"], correct: "Project Pages site branch" },
+    { text: "Which of these is a Git hosting service?", options: ["GitHub", "GitLab", "Bitbucket", "All of the above"], correct: "All of the above" },
+    { text: "What is a pull request?", options: ["Request to merge changes", "Download code", "Delete branch", "Push force"], correct: "Request to merge changes" },
+    { text: "GitHub Actions can be used to automate Pages deployment. True or false?", options: ["True", "False"], correct: "True" },
+    { text: "Which command clones a repository?", options: ["git clone <url>", "git init", "git remote add", "git copy"], correct: "git clone <url>" },
+    { text: "What does HTML stand for?", options: ["Hyper Text Markup Language", "High Tech Modern Language", "Hyper Transfer Markup", "Home Tool Markup Language"], correct: "Hyper Text Markup Language" },
+    { text: "In GitHub Pages, which branch can be selected for publishing from a user/organization site?", options: ["main", "master", "gh-pages", "Any branch"], correct: "Any branch" },
+    { text: "What is a 'commit' in Git?", options: ["A snapshot of changes", "A branch", "A tag", "Remote server"], correct: "A snapshot of changes" },
+    { text: "Which of these is NOT a Git command?", options: ["git stage", "git add", "git commit", "git push"], correct: "git stage" },
+    { text: "What is the main benefit of using GitHub Pages?", options: ["Free static hosting", "Database support", "Server-side code", "Password protection"], correct: "Free static hosting" },
+    { text: "What does the 'README.md' file provide?", options: ["Documentation for repo", "Code compilation", "Binary data", "Configuration"], correct: "Documentation for repo" },
+    { text: "Which HTTP status code indicates a successful request?", options: ["200", "404", "500", "302"], correct: "200" },
+    { text: "What does CSS stand for?", options: ["Cascading Style Sheets", "Creative Style System", "Computer Styling Syntax", "Colorful Style Sheets"], correct: "Cascading Style Sheets" },
+    { text: "How to add all changes in git?", options: ["git add .", "git add -A", "Both", "git add all"], correct: "Both" },
+    { text: "What is the primary role of JavaScript in web pages?", options: ["Interactivity", "Layout", "Styling", "Structure"], correct: "Interactivity" },
+    { text: "What is the name of GitHub's official CLI tool?", options: ["gh", "git-cli", "github-cli", "gcli"], correct: "gh" },
+    { text: "GitHub Pages supports which static site generators besides Jekyll?", options: ["Hugo, Gatsby, Next.js (client-side)", "Only Jekyll", "WordPress", "Drupal"], correct: "Hugo, Gatsby, Next.js (client-side)" },
+    { text: "What is a 'merge conflict'?", options: ["Competing changes unable to auto-merge", "Repository fork", "Branch deletion", "Git error"], correct: "Competing changes unable to auto-merge" },
+    { text: "Which git command shows the commit history?", options: ["git log", "git history", "git show", "git diff"], correct: "git log" },
+    { text: "What does 'responsive design' refer to?", options: ["Adapts to screen size", "Fast loading", "SEO friendly", "Server rendering"], correct: "Adapts to screen size" },
+    { text: "What does 'deploy' mean in context of GitHub Pages?", options: ["Publishing site live", "Writing code", "Testing locally", "Creating repo"], correct: "Publishing site live" },
+    { text: "Which HTML element is used for the main heading?", options: ["<h1>", "<head>", "<heading>", "<header>"], correct: "<h1>" },
+    { text: "Git LFS is used for...", options: ["Large file storage", "Lightweight commits", "Logging", "Fast forward"], correct: "Large file storage" },
+    { text: "Which of the following is a valid GitHub Pages URL structure for a project site?", options: ["username.github.io/repository", "repository.github.io/username", "pages.github.com/repo", "github.com/pages/repo"], correct: "username.github.io/repository" },
+    { text: "What does 'git remote -v' display?", options: ["Remote URLs", "Local branches", "Tags", "Stashes"], correct: "Remote URLs" },
+    { text: "What is the purpose of a sitemap.xml for GitHub Pages?", options: ["SEO improvement", "Security", "Styling", "Backend"], correct: "SEO improvement" },
+    { text: "Which command switches branches?", options: ["git checkout branch", "git switch branch", "Both work", "git change branch"], correct: "Both work" },
+    { text: "What is the main function of 'GitHub Pages' environment?", options: ["Host static websites", "Run backend API", "Store databases", "Video streaming"], correct: "Host static websites" },
+    { text: "What does 'Markdown' primarily help with?", options: ["Formatting text easily", "Compiling code", "Styling CSS", "JavaScript frameworks"], correct: "Formatting text easily" },
+    { text: "Which file is used to define dependencies for a GitHub Pages Jekyll site?", options: ["Gemfile", "package.json", "requirements.txt", "config.yml"], correct: "Gemfile" },
+    { text: "What does the 'git stash' command do?", options: ["Temporarily saves changes", "Deletes commits", "Creates branch", "Merges code"], correct: "Temporarily saves changes" },
+    { text: "What is the main purpose of a CDN?", options: ["Faster content delivery", "Code minification", "Backup", "Version control"], correct: "Faster content delivery" },
+    { text: "Which HTML attribute provides accessible alternative text for images?", options: ["alt", "title", "src", "longdesc"], correct: "alt" },
+    { text: "GitHub Pages sites are served over IPv6? (default)", options: ["Yes", "No", "Only IPv4", "Depends"], correct: "Yes" },
+    { text: "Which of these is a valid git branching strategy?", options: ["Git Flow", "GitHub Flow", "Trunk Based", "All of these"], correct: "All of these" }
+  ];
+  
+  console.assert(questionsData.length === 50, "Exactly 50 questions loaded");
+  
+  let currentIndex = 0;
+  let score = 0;
+  let quizFinished = false;
+  let answered = false;
+  let currentQuestionObj = null;
+  let currentCorrectAnswer = "";
+  let currentShuffledOptions = [];
+  
+  const questionTextEl = document.getElementById("questionText");
+  const optionsContainer = document.getElementById("optionsContainer");
+  const feedbackMsgDiv = document.getElementById("feedbackMsg");
+  const nextButton = document.getElementById("nextButton");
+  const resetBtn = document.getElementById("resetQuizBtn");
+  const scoreDisplay = document.getElementById("scoreDisplay");
+  const progressText = document.getElementById("progressText");
+  
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+  
+  function getShuffledOptions(question) {
+    return shuffleArray([...question.options]);
+  }
+  
+  function updateScoreUI() {
+    scoreDisplay.innerText = `Score: ${score} / 50`;
+  }
+  
+  function renderCurrentQuestion() {
+    if (quizFinished || currentIndex >= questionsData.length) {
+      finishQuizRender();
+      return;
+    }
+    answered = false;
+    currentQuestionObj = questionsData[currentIndex];
+    currentCorrectAnswer = currentQuestionObj.correct;
+    currentShuffledOptions = getShuffledOptions(currentQuestionObj);
+    
+    questionTextEl.innerText = `${currentIndex+1}. ${currentQuestionObj.text}`;
+    optionsContainer.innerHTML = "";
+    currentShuffledOptions.forEach(optText => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.innerText = optText;
+      btn.addEventListener("click", () => handleAnswer(optText, btn));
+      optionsContainer.appendChild(btn);
+    });
+    feedbackMsgDiv.style.display = "none";
+    feedbackMsgDiv.innerHTML = "";
+    nextButton.disabled = true;
+    nextButton.textContent = "Next question →";
+    progressText.innerText = `Question ${currentIndex+1} of 50`;
+    document.querySelectorAll(".option-btn").forEach(btn => {
+      btn.classList.remove("correct-highlight", "wrong-highlight");
+      btn.disabled = false;
+    });
+  }
+  
+  function handleAnswer(selectedAnswer, btnElement) {
+    if (answered) return;
+    answered = true;
+    const isCorrect = (selectedAnswer === currentCorrectAnswer);
+    if (isCorrect) {
+      score++;
+      updateScoreUI();
+      feedbackMsgDiv.style.display = "block";
+      feedbackMsgDiv.style.borderLeftColor = "#2ea043";
+      feedbackMsgDiv.innerHTML = `✅ Correct! "${currentCorrectAnswer}" is right.`;
+    } else {
+      feedbackMsgDiv.style.display = "block";
+      feedbackMsgDiv.style.borderLeftColor = "#f85149";
+      feedbackMsgDiv.innerHTML = `❌ Oops! The correct answer is: "${currentCorrectAnswer}".`;
+    }
+    const allOptions = document.querySelectorAll(".option-btn");
+    allOptions.forEach(btn => {
+      btn.disabled = true;
+      const btnText = btn.innerText;
+      if (btnText === currentCorrectAnswer) {
+        btn.classList.add("correct-highlight");
+      }
+      if (btnText === selectedAnswer && !isCorrect) {
+        btn.classList.add("wrong-highlight");
+      }
+    });
+    nextButton.disabled = false;
+  }
+  
+  function goToNextQuestion() {
+    if (!answered && currentIndex < questionsData.length) return;
+    if (currentIndex + 1 < questionsData.length) {
+      currentIndex++;
+      renderCurrentQuestion();
+    } else if (currentIndex + 1 === questionsData.length) {
+      currentIndex++;
+      finishQuizRender();
+    } else {
+      finishQuizRender();
+    }
+  }
+  
+  function finishQuizRender() {
+    quizFinished = true;
+    questionTextEl.innerText = "🏆 Quiz Completed! 🏆";
+    optionsContainer.innerHTML = `<div style="background:#0d1117; padding:1.2rem; border-radius:1.2rem; text-align:center;">✨ You finished all 50 questions! ✨<br><br>📊 Final score: ${score} / 50<br><br>🔁 Press "Restart quiz" to play again.</div>`;
+    feedbackMsgDiv.style.display = "none";
+    nextButton.disabled = true;
+    nextButton.textContent = "Quiz finished";
+    progressText.innerText = `Complete! Score: ${score}/50`;
+  }
+  
+  function resetQuiz() {
+    currentIndex = 0;
+    score = 0;
+    quizFinished = false;
+    answered = false;
+    updateScoreUI();
+    renderCurrentQuestion();
+  }
+  
+  nextButton.addEventListener("click", goToNextQuestion);
+  resetBtn.addEventListener("click", resetQuiz);
+  
+  renderCurrentQuestion();
+  updateScoreUI();
+</script>
+</body>
+</html>
